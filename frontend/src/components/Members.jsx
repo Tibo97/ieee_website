@@ -10,10 +10,10 @@ function Members() {
                 {/* Section Header */}
                 <div className="text-center mb-16">
                     <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        Meet Our <span className="gradient-text">Team</span>
+                        Découvrez notre <span className="gradient-text">Équipe</span>
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-                        The passionate individuals driving innovation and excellence at IEEE EMSI Marrakesh
+                        Des personnes passionnées qui portent l'innovation et l'excellence au sein d'IEEE EMSI Marrakech
                     </p>
                 </div>
 

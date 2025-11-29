@@ -2,17 +2,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* IEEE Brand Colors */
-  --color-ieee-blue: #00629B;
-  --color-ieee-light: #0084C8;
-  --color-ieee-dark: #003B5C;
-  --color-ieee-accent: #00A8E1;
-  --color-ieee-accent-light: #4FC3F7;
+  /* IEEE Logo-Matched Colors (Royal Blue + Gold) */
+  --color-ieee-blue: #0B3B91;          /* royal/dark blue from logo */
+  --color-ieee-light: #174EAC;         /* lighter blue shade */
+  --color-ieee-dark: #0A2E72;          /* deeper navy */
+  --color-ieee-accent: #D4AF37;        /* gold from logo */
+  --color-ieee-accent-light: #E6C767;  /* lighter gold */
 
   /* Dark Theme Colors */
-  --color-dark-bg: #0A0E27;
-  --color-dark-secondary: #1A1F3A;
-  --color-dark-tertiary: #252B47;
+  --color-dark-bg: #0B1430;           /* navy-tinted dark bg */
+  --color-dark-secondary: #141C3F;    /* panels */
+  --color-dark-tertiary: #1B244F;     /* cards */
 
   /* Extend default colors */
   --color-primary: var(--color-ieee-light);
@@ -25,8 +25,8 @@
   --font-family-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* Custom Shadows */
-  --shadow-glow: 0 0 20px rgba(0, 168, 225, 0.3);
-  --shadow-glow-lg: 0 0 40px rgba(0, 168, 225, 0.5);
+  --shadow-glow: 0 0 22px rgba(212, 175, 55, 0.28);
+  --shadow-glow-lg: 0 0 44px rgba(212, 175, 55, 0.45);
 }
 
 * {
@@ -42,11 +42,13 @@ html {
 body {
   min-height: 100vh;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #0A0E27;
+  background: var(--color-dark-bg);
   color: #FFFFFF;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Offset for fixed navbar (h-20 ~ 5rem) */
+  padding-top: 5rem;
 }
 
 /* Custom Scrollbar */
@@ -55,16 +57,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1A1F3A;
+  background: var(--color-dark-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0084C8, #00A8E1);
+  background: linear-gradient(180deg, var(--color-ieee-blue), var(--color-ieee-accent));
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #00A8E1, #4FC3F7);
+  background: linear-gradient(180deg, var(--color-ieee-accent), var(--color-ieee-accent-light));
 }
 
 /* Utility Classes */
@@ -76,11 +78,11 @@ body {
 }
 
 .gradient-primary {
-  background: linear-gradient(135deg, #00629B 0%, #0084C8 50%, #00A8E1 100%);
+  background: linear-gradient(135deg, var(--color-ieee-dark) 0%, var(--color-ieee-blue) 50%, var(--color-ieee-accent) 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0084C8, #00A8E1, #4FC3F7);
+  background: linear-gradient(135deg, var(--color-ieee-accent), var(--color-ieee-accent-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -88,7 +90,7 @@ body {
 }
 
 .bg-gradient-primary {
-  background: linear-gradient(135deg, #00629B 0%, #0084C8 50%, #00A8E1 100%);
+  background: linear-gradient(135deg, var(--color-ieee-blue) 0%, var(--color-ieee-light) 50%, var(--color-ieee-accent) 100%);
 }
 
 .section-padding {
@@ -99,6 +101,8 @@ body {
   .section-padding {
     padding: 6rem 2rem;
   }
+  /* Slightly larger offset for navbar on md+ if needed */
+  body { padding-top: 5.5rem; }
 }
 
 @media (min-width: 1024px) {
@@ -267,7 +271,7 @@ body {
 
 .hover-lift:hover {
   transform: translateY(-12px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 168, 225, 0.3);
+  box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
 }
 
 .hover-glow {
@@ -275,8 +279,8 @@ body {
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 40px rgba(0, 168, 225, 0.6);
-  border-color: #00A8E1;
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.55);
+  border-color: var(--color-ieee-accent);
 }
 
 .hover-scale {
@@ -321,27 +325,27 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0084C8, #00A8E1);
+  background: linear-gradient(135deg, var(--color-ieee-blue), var(--color-ieee-accent-light));
   color: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(0, 168, 225, 0.4);
+  box-shadow: 0 8px 24px rgba(230, 199, 103, 0.40);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0, 168, 225, 0.6);
+  box-shadow: 0 12px 32px rgba(230, 199, 103, 0.6);
 }
 
 .btn-outline {
   background: transparent;
-  color: #00A8E1;
-  border: 2px solid #00A8E1;
-  box-shadow: 0 0 20px rgba(0, 168, 225, 0.2);
+  color: var(--color-ieee-accent);
+  border: 2px solid var(--color-ieee-accent);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
 }
 
 .btn-outline:hover {
-  background: #00A8E1;
-  color: #FFFFFF;
-  box-shadow: 0 0 30px rgba(0, 168, 225, 0.5);
+  background: var(--color-ieee-accent-light);
+  color: #0B1430;
+  box-shadow: 0 0 30px rgba(230, 199, 103, 0.5);
 }
 
 /* Card Styles */
@@ -386,6 +390,9 @@ body {
   padding: 0 1.5rem;
 }
 
+/* Ensure anchored sections don't scroll under the fixed navbar */
+section[id] { scroll-margin-top: 5.5rem; }
+
 @media (min-width: 768px) {
   .container {
     padding: 0 2rem;
@@ -394,19 +401,19 @@ body {
 
 /* Text Glow Effect */
 .text-glow {
-  text-shadow: 0 0 20px rgba(0, 168, 225, 0.5);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
 }
 
 /* Background Patterns */
 .bg-pattern-dots {
-  background-image: radial-gradient(circle, rgba(0, 168, 225, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(212, 175, 55, 0.12) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 
 .bg-pattern-grid {
   background-image:
-    linear-gradient(rgba(0, 168, 225, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 168, 225, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
@@ -424,7 +431,7 @@ body {
   left: -2px;
   right: -2px;
   bottom: -2px;
-  background: linear-gradient(135deg, #0084C8, #00A8E1, #4FC3F7);
+  background: linear-gradient(135deg, var(--color-ieee-blue), var(--color-ieee-accent), var(--color-ieee-accent-light));
   border-radius: inherit;
   z-index: -1;
   opacity: 0;
@@ -457,12 +464,12 @@ body {
 
 /* Focus Styles */
 *:focus-visible {
-  outline: 2px solid #00A8E1;
+  outline: 2px solid var(--color-ieee-accent);
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(0, 168, 225, 0.3);
+  background: rgba(255, 215, 0, 0.28);
   color: #FFFFFF;
 }

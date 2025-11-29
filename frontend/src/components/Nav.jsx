@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import logo from '../assets/ieee_logo.png';
 
 function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,10 +15,10 @@ function Nav() {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'What We Do', href: '#what-we-do' },
-    { name: 'Members', href: '#members' },
+    { name: 'Accueil', href: '#home' },
+    { name: 'À propos', href: '#about' },
+    { name: 'Ce que nous faisons', href: '#what-we-do' },
+    { name: 'Membres', href: '#members' },
     { name: 'Cellules', href: '#cellules' },
     { name: 'Contact', href: '#contact' }
   ];
@@ -40,12 +41,15 @@ function Nav() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 group" onClick={(e) => scrollToSection(e, '#home')}>
-            <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
-              IEEE
-            </div>
+            <img
+              src={logo}
+              alt="IEEE logo"
+              className="w-12 h-12 rounded-lg object-cover group-hover:scale-110 transition-transform"
+              loading="eager"
+            />
             <div className="hidden md:block">
-              <div className="font-bold text-lg gradient-text">IEEE Student Branch</div>
-              <div className="text-sm text-gray-400">EMSI Marrakesh</div>
+              <div className="font-bold text-lg gradient-text">Branche Étudiante IEEE</div>
+              <div className="text-sm text-gray-400">EMSI Marrakech</div>
             </div>
           </a>
 
@@ -67,7 +71,7 @@ function Nav() {
               onClick={(e) => scrollToSection(e, '#contact')}
               className="btn btn-primary"
             >
-              Join Us
+              Nous rejoindre
             </a>
           </div>
 
@@ -104,7 +108,7 @@ function Nav() {
               onClick={(e) => scrollToSection(e, '#contact')}
               className="btn btn-primary w-full justify-center mt-4"
             >
-              Join Us
+              Nous rejoindre
             </a>
           </div>
         </div>
